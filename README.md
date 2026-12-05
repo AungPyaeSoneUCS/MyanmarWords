@@ -2,7 +2,9 @@
 
 A Next.js web app for browsing and searching Myanmar words (မြန်မာစကားလုံးများ) by part of speech.
 
-This project uses the Myanmar word lists from [myanmartools/myanmar-words](https://github.com/myanmartools/myanmar-words) and presents them in a simple searchable interface.
+## About
+
+This project is a research project by **AungPyaeSoneUCS**. All content, data collection, and development in this repository are part of research by AungPyaeSoneUCS.
 
 ## Features
 
@@ -25,10 +27,8 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 Word data is stored in `json-files/` and `text-files/` by part of speech.
 
-## Credits
-
-- Word data: [myanmartools/myanmar-words](https://github.com/myanmartools/myanmar-words)
-
 ## License
 
-See the upstream data source for data licensing details.
+Copyright (c) 2026 AungPyaeSoneUCS. All rights reserved.
+
+This project and its contents are research by AungPyaeSoneUCS. See [LICENSE](LICENSE) for details.

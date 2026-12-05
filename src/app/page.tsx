@@ -64,16 +64,9 @@ export default function Home() {
       <WordExplorer categories={categories} total={total} />
 
       <footer className="footer">
-        <p>
-          Data sourced from{" "}
-          <a
-            href="https://github.com/myanmartools/myanmar-words"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            myanmartools/myanmar-words
-          </a>
-          . Built with Next.js.
+        <p>Research and development by AungPyaeSoneUCS.</p>
+        <p style={{ marginTop: 6, fontSize: 13 }}>
+          &copy; {new Date().getFullYear()} AungPyaeSoneUCS. All rights reserved.
         </p>
       </footer>
     </main>
