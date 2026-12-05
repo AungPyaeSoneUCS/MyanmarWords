@@ -1,4 +1,4 @@
-﻿# MyanmarWords
+# MyanmarWords
 
 A Next.js web app for browsing and searching Myanmar words (မြန်မာစကားလုံးများ) by part of speech.
 

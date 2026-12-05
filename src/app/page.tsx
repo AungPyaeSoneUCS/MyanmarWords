@@ -1,4 +1,4 @@
-﻿import WordExplorer from "./WordExplorer";
+import WordExplorer from "./WordExplorer";
 import adjectives from "@/data/adjectives.json";
 import adverbs from "@/data/adverbs.json";
 import conjunctions from "@/data/conjunctions.json";
