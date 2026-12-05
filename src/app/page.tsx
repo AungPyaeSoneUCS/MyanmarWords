@@ -1,4 +1,5 @@
 import WordExplorer from "./WordExplorer";
+import ThemeToggle from "./ThemeToggle";
 import adjectives from "@/data/adjectives.json";
 import adverbs from "@/data/adverbs.json";
 import conjunctions from "@/data/conjunctions.json";
@@ -31,8 +32,12 @@ export default function Home() {
 
   return (
     <main className="container">
-      <header className="hero">
+      <div className="top-bar">
         <p className="badge">Open Myanmar Language Data</p>
+        <ThemeToggle />
+      </div>
+
+      <header className="hero">
         <h1>
           Myanmar<span>Word</span>
         </h1>

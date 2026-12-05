@@ -1,18 +1,47 @@
-import type { Metadata } from "next";
-import { Noto_Sans_Myanmar } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const notoMyanmar = Noto_Sans_Myanmar({
-  subsets: ["myanmar"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+import RegisterSW from "./RegisterSW";
 
 export const metadata: Metadata = {
   title: "MyanmarWord - မြန်မာစကားလုံးများ",
   description:
-    "Browse and search Myanmar words by part of speech. မြန်မာစကားလုံးများကို ဝါစင်္ဂအလိုက် ရှာဖွေကြည့်ရှုနိုင်ပါသည်။",
+    "Browse and search Myanmar words by part of speech. Research by AungPyaeSoneUCS.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "MyanmarWord",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/icon-192.png" }],
+  },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2f7d57" },
+    { media: "(prefers-color-scheme: dark)", color: "#17261d" },
+  ],
+};
+
+const themeScript = `
+  (function() {
+    try {
+      var stored = localStorage.getItem('theme');
+      var theme = (stored === 'light' || stored === 'dark')
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+`;
 
 export default function RootLayout({
   children,
@@ -20,8 +49,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="my">
-      <body className={notoMyanmar.className}>{children}</body>
+    <html lang="my" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <RegisterSW />
+        {children}
+      </body>
     </html>
   );
 }
